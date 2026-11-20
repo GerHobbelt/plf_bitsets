@@ -169,7 +169,7 @@ public:
 			else
 		#endif
 		{
-			std::memset(plf::void_cast(buffer), std::numeric_limits<unsigned char>::max(), PLF_ARRAY_CAPACITY_BYTES);
+			std::memset(buffer, std::numeric_limits<unsigned char>::max(), PLF_ARRAY_CAPACITY_BYTES);
 		}
 
 		set_overflow_to_zero();
@@ -227,7 +227,7 @@ public:
 				else
 			#endif
 			{
-				std::memset(plf::void_cast(buffer + begin_type_index + 1), std::numeric_limits<unsigned char>::max(), ((end_type_index - 1) - begin_type_index) * sizeof(storage_type));
+				std::memset(buffer + begin_type_index + 1, std::numeric_limits<unsigned char>::max(), ((end_type_index - 1) - begin_type_index) * sizeof(storage_type));
 			}
 
 			// Write last storage_type:
@@ -265,7 +265,7 @@ public:
 			else
 		#endif
 		{
-			std::memset(plf::void_cast(buffer), 0, PLF_ARRAY_CAPACITY_BYTES);
+			std::memset(buffer, 0, PLF_ARRAY_CAPACITY_BYTES);
 		}
 	}
 
@@ -309,7 +309,7 @@ public:
 				else
 			#endif
 			{
-				std::memset(plf::void_cast(buffer + begin_type_index + 1), 0, ((end_type_index - 1) - begin_type_index) * sizeof(storage_type));
+				std::memset(buffer + begin_type_index + 1, 0, ((end_type_index - 1) - begin_type_index) * sizeof(storage_type));
 			}
 
 			buffer[end_type_index] &= ~(std::numeric_limits<storage_type>::max() >> distance_to_end_storage);
@@ -889,7 +889,7 @@ public:
 				else
 			#endif
 			{
-				std::memset(plf::void_cast(buffer + current), 0, (PLF_ARRAY_CAPACITY - current) * sizeof(storage_type));
+				std::memset(buffer + current, 0, (PLF_ARRAY_CAPACITY - current) * sizeof(storage_type));
 			}
 		}
 		else if (shift_amount != 0)
@@ -959,7 +959,7 @@ public:
 				else
 			#endif
 			{
-				std::memset(plf::void_cast(buffer + current), 0, (PLF_ARRAY_CAPACITY - current) * sizeof(storage_type));
+				std::memset(buffer + current, 0, (PLF_ARRAY_CAPACITY - current) * sizeof(storage_type));
 			}
 		}
 		else if (shift_amount != 0)
@@ -1042,7 +1042,7 @@ public:
 			else
 		#endif
 		{
-			std::memset(plf::void_cast(buffer), 0, current * sizeof(storage_type));
+			std::memset(buffer, 0, current * sizeof(storage_type));
 		}
 
 		set_overflow_to_zero();
